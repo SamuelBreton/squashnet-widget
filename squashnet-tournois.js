@@ -11,7 +11,7 @@
     const DEFAULT_CONFIG = {
         asso: 11, // Valeur par défaut
         // Utiliser le proxy local si disponible, sinon l'API directe
-        useProxy: window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1'
+        useProxy: window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1' || window.location.hostname.includes('vercel.app')
     };
 
     // Configuration de l'API (sera mise à jour selon la config)
@@ -28,7 +28,14 @@
         API_CONFIG.asso = config.asso || DEFAULT_CONFIG.asso;
         
         if (config.useProxy !== undefined ? config.useProxy : DEFAULT_CONFIG.useProxy) {
-            API_CONFIG.url = '/api/squashnet/tournois';
+            // Détecter si on est sur Vercel ou en local
+            if (window.location.hostname.includes('vercel.app')) {
+                // Utiliser l'API Vercel
+                API_CONFIG.url = '/api/squashnet-tournois';
+            } else {
+                // Utiliser l'API locale
+                API_CONFIG.url = '/api/squashnet/tournois';
+            }
         } else {
             API_CONFIG.url = `https://www.squashnet.fr/papi/events?asso=${API_CONFIG.asso}`;
         }
