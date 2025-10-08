@@ -1,0 +1,21 @@
+{
+  "name": "squashnet-widget",
+  "version": "1.0.0",
+  "description": "Widget SquashNet pour afficher les tournois",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "keywords": [
+    "squash",
+    "tournois",
+    "widget",
+    "javascript"
+  ],
+  "author": "Assistant IA",
+  "license": "MIT",
+  "engines": {
+    "node": ">=12.0.0"
+  }
+}
