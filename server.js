@@ -78,14 +78,16 @@ function handleSquashNetAPI(req, res) {
 
 // Types MIME
 const mimeTypes = {
-    '.html': 'text/html',
-    '.js': 'application/javascript',
-    '.css': 'text/css',
-    '.json': 'application/json',
+    '.html': 'text/html; charset=utf-8',
+    '.js': 'application/javascript; charset=utf-8',
+    '.css': 'text/css; charset=utf-8',
+    '.json': 'application/json; charset=utf-8',
     '.png': 'image/png',
     '.jpg': 'image/jpeg',
     '.gif': 'image/gif',
-    '.svg': 'image/svg+xml'
+    '.svg': 'image/svg+xml',
+    '.ico': 'image/x-icon',
+    '.txt': 'text/plain; charset=utf-8'
 };
 
 const server = http.createServer((req, res) => {
@@ -112,10 +114,16 @@ const server = http.createServer((req, res) => {
     const ext = path.extname(filePath).toLowerCase();
     const contentType = mimeTypes[ext] || 'application/octet-stream';
     
+    console.log(`📁 Tentative de servir le fichier: ${pathname}`);
+    
     // Vérifier si le fichier existe
     fs.access(filePath, fs.constants.F_OK, (err) => {
         if (err) {
-            res.writeHead(404, { 'Content-Type': 'text/html' });
+            console.log(`❌ Fichier non trouvé: ${pathname}`);
+            res.writeHead(404, { 
+                'Content-Type': 'text/html',
+                'Access-Control-Allow-Origin': '*'
+            });
             res.end(`
                 <html>
                 <head><title>404 - Fichier non trouvé</title></head>
@@ -132,7 +140,11 @@ const server = http.createServer((req, res) => {
         // Lire et servir le fichier
         fs.readFile(filePath, (err, data) => {
             if (err) {
-                res.writeHead(500, { 'Content-Type': 'text/html' });
+                console.log(`❌ Erreur de lecture: ${pathname}`, err);
+                res.writeHead(500, { 
+                    'Content-Type': 'text/html',
+                    'Access-Control-Allow-Origin': '*'
+                });
                 res.end(`
                     <html>
                     <head><title>500 - Erreur serveur</title></head>
@@ -144,6 +156,8 @@ const server = http.createServer((req, res) => {
                 `);
                 return;
             }
+            
+            console.log(`✅ Fichier servi avec succès: ${pathname}`);
             
             // Ajouter les en-têtes CORS
             res.writeHead(200, {
