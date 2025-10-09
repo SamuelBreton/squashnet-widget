@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test Vercel - SquashNet Widget</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+        .test-section {
+            background: white;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        .status {
+            padding: 10px;
+            border-radius: 4px;
+            margin: 10px 0;
+        }
+        .success { background-color: #d4edda; color: #155724; border: 1px solid #c3e6cb; }
+        .error { background-color: #f8d7da; color: #721c24; border: 1px solid #f5c6cb; }
+        .info { background-color: #d1ecf1; color: #0c5460; border: 1px solid #bee5eb; }
+    </style>
+</head>
+<body>
+    <h1>🧪 Test Vercel - SquashNet Widget</h1>
+    
+    <div class="test-section">
+        <h2>📋 Tests de disponibilité des fichiers</h2>
+        <div id="test-results">
+            <p>Chargement des tests...</p>
+        </div>
+    </div>
+    
+    <div class="test-section">
+        <h2>🎯 Test du Widget SquashNet</h2>
+        <div id="squashnet_tournoi">
+            <p>Chargement du widget...</p>
+        </div>
+    </div>
+
+    <script>
+        // Tests de disponibilité des fichiers
+        async function testFileAvailability() {
+            const results = document.getElementById('test-results');
+            const tests = [
+                { name: 'Fichier JavaScript SquashNet', url: '/squashnet-tournois.js' },
+                { name: 'API SquashNet', url: '/api/squashnet/tournois' },
+                { name: 'Page d\'exemple', url: '/exemple.html' },
+                { name: 'Page d\'index', url: '/index.html' }
+            ];
+            
+            let html = '';
+            
+            for (const test of tests) {
+                try {
+                    const response = await fetch(test.url, { method: 'HEAD' });
+                    if (response.ok) {
+                        html += `<div class="status success">✅ ${test.name} - Disponible (${response.status})</div>`;
+                    } else {
+                        html += `<div class="status error">❌ ${test.name} - Erreur ${response.status}</div>`;
+                    }
+                } catch (error) {
+                    html += `<div class="status error">❌ ${test.name} - ${error.message}</div>`;
+                }
+            }
+            
+            results.innerHTML = html;
+        }
+        
+        // Démarrer les tests
+        testFileAvailability();
+    </script>
+    
+    <!-- Charger le widget SquashNet -->
+    <script src="/squashnet-tournois.js"></script>
+</body>
+</html>

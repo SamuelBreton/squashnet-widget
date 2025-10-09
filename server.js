@@ -100,6 +100,91 @@ const server = http.createServer((req, res) => {
         return;
     }
     
+    // Route spécifique pour le fichier JavaScript SquashNet
+    if (pathname === '/squashnet-tournois.js') {
+        console.log('📁 Servir le fichier JavaScript SquashNet');
+        const filePath = path.join(__dirname, 'squashnet-tournois.js');
+        
+        fs.readFile(filePath, (err, data) => {
+            if (err) {
+                console.log(`❌ Erreur de lecture du fichier JS:`, err);
+                res.writeHead(404, { 
+                    'Content-Type': 'text/html',
+                    'Access-Control-Allow-Origin': '*'
+                });
+                res.end('Fichier JavaScript non trouvé');
+                return;
+            }
+            
+            console.log('✅ Fichier JavaScript SquashNet servi avec succès');
+            res.writeHead(200, {
+                'Content-Type': 'application/javascript; charset=utf-8',
+                'Access-Control-Allow-Origin': '*',
+                'Access-Control-Allow-Methods': 'GET, POST, PUT, DELETE, OPTIONS',
+                'Access-Control-Allow-Headers': 'Content-Type, Authorization, token',
+                'Cache-Control': 'public, max-age=3600' // Cache pendant 1 heure
+            });
+            res.end(data);
+        });
+        return;
+    }
+    
+    // Route spécifique pour index.html
+    if (pathname === '/index.html') {
+        console.log('📁 Servir le fichier index.html');
+        const filePath = path.join(__dirname, 'index.html');
+        
+        fs.readFile(filePath, (err, data) => {
+            if (err) {
+                console.log(`❌ Erreur de lecture d'index.html:`, err);
+                res.writeHead(404, { 
+                    'Content-Type': 'text/html',
+                    'Access-Control-Allow-Origin': '*'
+                });
+                res.end('Fichier index.html non trouvé');
+                return;
+            }
+            
+            console.log('✅ Fichier index.html servi avec succès');
+            res.writeHead(200, {
+                'Content-Type': 'text/html; charset=utf-8',
+                'Access-Control-Allow-Origin': '*',
+                'Access-Control-Allow-Methods': 'GET, POST, PUT, DELETE, OPTIONS',
+                'Access-Control-Allow-Headers': 'Content-Type, Authorization, token'
+            });
+            res.end(data);
+        });
+        return;
+    }
+    
+    // Route spécifique pour exemple.html
+    if (pathname === '/exemple.html') {
+        console.log('📁 Servir le fichier exemple.html');
+        const filePath = path.join(__dirname, 'exemple.html');
+        
+        fs.readFile(filePath, (err, data) => {
+            if (err) {
+                console.log(`❌ Erreur de lecture d'exemple.html:`, err);
+                res.writeHead(404, { 
+                    'Content-Type': 'text/html',
+                    'Access-Control-Allow-Origin': '*'
+                });
+                res.end('Fichier exemple.html non trouvé');
+                return;
+            }
+            
+            console.log('✅ Fichier exemple.html servi avec succès');
+            res.writeHead(200, {
+                'Content-Type': 'text/html; charset=utf-8',
+                'Access-Control-Allow-Origin': '*',
+                'Access-Control-Allow-Methods': 'GET, POST, PUT, DELETE, OPTIONS',
+                'Access-Control-Allow-Headers': 'Content-Type, Authorization, token'
+            });
+            res.end(data);
+        });
+        return;
+    }
+    
     // Route par défaut
     if (pathname === '/') {
         pathname = '/exemple.html';
