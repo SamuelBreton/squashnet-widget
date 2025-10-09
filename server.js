@@ -94,8 +94,14 @@ const server = http.createServer((req, res) => {
     const parsedUrl = url.parse(req.url, true);
     let pathname = parsedUrl.pathname;
     
-    // Route proxy pour l'API SquashNet
+    // Route proxy pour l'API SquashNet (format local)
     if (pathname === '/api/squashnet/tournois') {
+        handleSquashNetAPI(req, res);
+        return;
+    }
+    
+    // Route proxy pour l'API SquashNet (format Vercel)
+    if (pathname === '/api/squashnet-tournois') {
         handleSquashNetAPI(req, res);
         return;
     }
