@@ -13,7 +13,8 @@ Le fichier `squashnet-tournois.js` est maintenant accessible via Vercel grâce a
 - **`/test-vercel.html`** - Page de test
 
 ### API
-- **`/api/squashnet/tournois`** - Proxy vers l'API SquashNet
+- **`/api/squashnet/tournois`** - Proxy vers l'API SquashNet (format local)
+- **`/api/squashnet-tournois`** - Proxy vers l'API SquashNet (format Vercel)
 
 ## 📝 Comment utiliser le widget sur Vercel
 
@@ -61,7 +62,8 @@ Le fichier `squashnet-tournois.js` est maintenant accessible via Vercel grâce a
 ## 🔍 URLs de test
 
 - **Widget JS** : `https://votre-domaine.vercel.app/squashnet-tournois.js`
-- **API Proxy** : `https://votre-domaine.vercel.app/api/squashnet/tournois`
+- **API Proxy (local)** : `https://votre-domaine.vercel.app/api/squashnet/tournois`
+- **API Proxy (Vercel)** : `https://votre-domaine.vercel.app/api/squashnet-tournois`
 - **Page d'exemple** : `https://votre-domaine.vercel.app/exemple.html`
 
 ## ⚙️ Configuration Vercel
